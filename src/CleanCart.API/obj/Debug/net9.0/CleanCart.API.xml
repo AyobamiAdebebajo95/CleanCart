@@ -1,0 +1,361 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CleanCart.API</name>
+    </assembly>
+    <members>
+        <member name="T:CleanCart.API.Controllers.AdminController">
+            <summary>
+            Admin-only endpoints for product management, order management, and reports.
+            Requires JWT token with role "Admin".
+            </summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.CreateProduct(CleanCart.Application.Features.Products.Commands.CreateProduct.CreateProductCommand,System.Threading.CancellationToken)">
+            <summary>Creates a new product.</summary>
+            <response code="201">Product created. Returns the new product ID.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.UpdateProduct(System.Guid,CleanCart.API.Controllers.UpdateProductRequest,System.Threading.CancellationToken)">
+            <summary>Updates an existing product.</summary>
+            <response code="204">Product updated.</response>
+            <response code="404">Product not found.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.UpdateInventory(System.Guid,CleanCart.API.Controllers.UpdateInventoryRequest,System.Threading.CancellationToken)">
+            <summary>Updates stock quantity for a product.</summary>
+            <response code="204">Stock updated.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetAllOrders(System.Threading.CancellationToken)">
+            <summary>Lists all orders (admin view).</summary>
+            <response code="200">List of all orders.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetOrderById(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns a single order by ID (admin view — not restricted to the order owner).
+            </summary>
+            <response code="200">Order details.</response>
+            <response code="404">Order not found.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetOrderStatus(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns the full status history for any order (admin view).
+            </summary>
+            <response code="200">Status history.</response>
+            <response code="404">Order not found.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.UpdateOrderStatus(System.Guid,CleanCart.API.Controllers.UpdateOrderStatusRequest,System.Threading.CancellationToken)">
+            <summary>
+            Changes the status of an order.
+            Valid transitions: Pending → Confirmed → Paid → Shipped → Delivered or Cancelled.
+            </summary>
+            <response code="204">Status updated.</response>
+            <response code="404">Order not found.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.ProcessPayment(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Processes a mock payment for any order (admin override).
+            Useful for manually triggering payment on behalf of a customer.
+            Succeeds for orders under $10,000 — fails for $10,000+.
+            </summary>
+            <response code="200">Payment processed. Returns the PaymentTransaction ID.</response>
+            <response code="404">Order not found.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetPaymentStatus(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns the latest payment status for any order (admin view).
+            </summary>
+            <response code="200">Payment status details.</response>
+            <response code="404">No payment transaction found for this order.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetSalesReport(System.Threading.CancellationToken)">
+            <summary>Returns daily sales totals for the last 30 days (Dapper read side).</summary>
+            <response code="200">Sales report.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetLowStockReport(System.Int32,System.Threading.CancellationToken)">
+            <summary>Returns products with stock below the threshold (default: 5 units).</summary>
+            <response code="200">Low stock products.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetAllUsers(System.Threading.CancellationToken)">
+            <summary>
+            Returns all registered users (Admins and Customers combined).
+            </summary>
+            <response code="200">Full user list.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetAllCustomers(System.Threading.CancellationToken)">
+            <summary>
+            Returns all users with the "Customer" role.
+            </summary>
+            <response code="200">Customer list.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AdminController.GetAllAdmins(System.Threading.CancellationToken)">
+            <summary>
+            Returns all users with the "Admin" role.
+            </summary>
+            <response code="200">Admin list.</response>
+        </member>
+        <member name="T:CleanCart.API.Controllers.UpdateProductRequest">
+            <summary>Request body for updating a product.</summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.UpdateProductRequest.#ctor(System.String,System.String,System.Decimal,System.Int32,System.String)">
+            <summary>Request body for updating a product.</summary>
+        </member>
+        <member name="T:CleanCart.API.Controllers.UpdateInventoryRequest">
+            <summary>Request body for updating inventory stock.</summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.UpdateInventoryRequest.#ctor(System.Int32)">
+            <summary>Request body for updating inventory stock.</summary>
+        </member>
+        <member name="T:CleanCart.API.Controllers.UpdateOrderStatusRequest">
+            <summary>Request body for changing order status.</summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.UpdateOrderStatusRequest.#ctor(CleanCart.Domain.Enums.OrderStatus,System.String)">
+            <summary>Request body for changing order status.</summary>
+        </member>
+        <member name="T:CleanCart.API.Controllers.AuthController">
+            <summary>
+            Handles user registration, authentication, and logout.
+            </summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AuthController.Register(CleanCart.Application.Features.Auth.Commands.Register.RegisterCommand,System.Threading.CancellationToken)">
+            <summary>
+            Registers a new user account.
+            </summary>
+            <remarks>
+            Use role "Customer" for regular users or "Admin" for admin access.
+            </remarks>
+            <response code="201">User registered successfully.</response>
+            <response code="400">Validation error or email already taken.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AuthController.Login(CleanCart.Application.Features.Auth.Queries.Login.LoginQuery,System.Threading.CancellationToken)">
+            <summary>
+            Authenticates a user and returns a JWT bearer token (expires in 1 hour).
+            </summary>
+            <remarks>
+            Copy the returned token and paste it into the Swagger Authorize dialog (prefix: Bearer).
+            Default admin: admin@cleancart.com / Admin123!
+            </remarks>
+            <response code="200">Login successful, JWT token returned.</response>
+            <response code="401">Invalid credentials.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AuthController.Logout(System.Threading.CancellationToken)">
+            <summary>
+            Logs out the current user by revoking their JWT token.
+            The token is immediately invalidated — any further requests using it will receive 401.
+            Expired tokens are automatically purged from the database every hour.
+            </summary>
+            <response code="204">Logged out successfully.</response>
+            <response code="401">Not authenticated.</response>
+        </member>
+        <member name="T:CleanCart.API.Controllers.CartController">
+            <summary>
+            Manage the authenticated user's shopping cart.
+            </summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.CartController.GetCart(System.Threading.CancellationToken)">
+            <summary>
+            Returns the current user's cart.
+            </summary>
+            <response code="200">Cart contents (may be empty).</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.CartController.AddItem(CleanCart.API.Controllers.AddToCartRequest,System.Threading.CancellationToken)">
+            <summary>
+            Adds a product to the cart. If the product is already in the cart, quantity is increased.
+            </summary>
+            <response code="204">Item added successfully.</response>
+            <response code="400">Validation error or insufficient stock.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.CartController.UpdateItem(System.Guid,CleanCart.API.Controllers.UpdateCartItemRequest,System.Threading.CancellationToken)">
+            <summary>
+            Updates the quantity of a specific cart item.
+            </summary>
+            <response code="204">Quantity updated.</response>
+            <response code="404">Cart item not found.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.CartController.RemoveItem(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Removes a specific item from the cart.
+            </summary>
+            <response code="204">Item removed.</response>
+            <response code="404">Cart item not found.</response>
+        </member>
+        <member name="T:CleanCart.API.Controllers.AddToCartRequest">
+            <summary>Request body for adding an item to the cart.</summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.AddToCartRequest.#ctor(System.Guid,System.Int32)">
+            <summary>Request body for adding an item to the cart.</summary>
+        </member>
+        <member name="T:CleanCart.API.Controllers.UpdateCartItemRequest">
+            <summary>Request body for updating cart item quantity.</summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.UpdateCartItemRequest.#ctor(System.Int32)">
+            <summary>Request body for updating cart item quantity.</summary>
+        </member>
+        <member name="T:CleanCart.API.Controllers.NotificationsController">
+            <summary>
+            In-app order status notifications for the authenticated user.
+            Notifications are created automatically when orders are placed, status changes, or payments succeed.
+            </summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.NotificationsController.GetNotifications(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Returns the current user's notifications, newest first.
+            Includes unread badge count in the response.
+            </summary>
+            <param name="page">Page number (default: 1).</param>
+            <param name="pageSize">Items per page (default: 20, max: 50).</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <response code="200">Paginated notification list with unread count.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.NotificationsController.GetUnreadCount(System.Threading.CancellationToken)">
+            <summary>
+            Returns the count of unread notifications — useful for a badge indicator.
+            </summary>
+            <response code="200">Unread notification count.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.NotificationsController.MarkAsRead(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Marks a single notification as read.
+            </summary>
+            <param name="id">The notification ID.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <response code="204">Marked as read.</response>
+            <response code="404">Notification not found.</response>
+            <response code="403">Notification belongs to a different user.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.NotificationsController.MarkAllAsRead(System.Threading.CancellationToken)">
+            <summary>
+            Marks all of the current user's notifications as read.
+            </summary>
+            <response code="204">All notifications marked as read.</response>
+        </member>
+        <member name="T:CleanCart.API.Controllers.OrdersController">
+            <summary>
+            Place and track orders.
+            </summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.OrdersController.PlaceOrder(CleanCart.API.Controllers.PlaceOrderRequest,System.Threading.CancellationToken)">
+            <summary>
+            Places an order from the current cart. Reduces stock and clears the cart.
+            </summary>
+            <response code="201">Order placed. Returns the new order ID.</response>
+            <response code="400">Cart is empty or stock insufficient.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.OrdersController.GetOrder(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns a single order by ID.
+            </summary>
+            <response code="200">Order details.</response>
+            <response code="404">Order not found.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.OrdersController.GetOrderStatus(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns the full status history for an order.
+            </summary>
+            <response code="200">Status history.</response>
+            <response code="404">Order not found.</response>
+        </member>
+        <member name="T:CleanCart.API.Controllers.PlaceOrderRequest">
+            <summary>Request body for placing an order.</summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.PlaceOrderRequest.#ctor(System.String)">
+            <summary>Request body for placing an order.</summary>
+        </member>
+        <member name="T:CleanCart.API.Controllers.PaymentsController">
+            <summary>
+            Process and query mock payments.
+            Customers may only process and view payments for their own orders.
+            Admins use /api/admin/orders/{orderId}/process-payment for unrestricted access.
+            </summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.PaymentsController.ProcessPayment(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Processes a mock payment for the given order.
+            Customers can only process their own orders. Admins can process any order.
+            Succeeds for orders under $10,000 — fails for $10,000+.
+            </summary>
+            <response code="200">Payment processed. Returns the PaymentTransaction ID.</response>
+            <response code="403">Order does not belong to the current user.</response>
+            <response code="404">Order not found.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.PaymentsController.MockSimulate(System.Boolean)">
+            <summary>
+            Simulates a payment scenario for Swagger testing (public, no auth required).
+            Pass forceFailure=true to simulate a failed payment.
+            </summary>
+            <response code="200">Simulation result.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.PaymentsController.GetPaymentStatus(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns the latest payment status for an order.
+            Customers can only view payment status for their own orders. Admins can view any.
+            </summary>
+            <response code="200">Payment status details.</response>
+            <response code="403">Order does not belong to the current user.</response>
+            <response code="404">No payment found for this order.</response>
+        </member>
+        <member name="T:CleanCart.API.Controllers.ProductsController">
+            <summary>
+            Browse and search products.
+            </summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.ProductsController.GetProducts(System.Int32,System.Int32,System.String,System.Nullable{System.Decimal},System.Nullable{System.Decimal},System.String,System.Threading.CancellationToken)">
+            <summary>
+            Returns a paginated, filtered list of active products.
+            </summary>
+            <param name="page">Page number (default: 1).</param>
+            <param name="pageSize">Items per page (default: 10).</param>
+            <param name="category">Filter by category (e.g. Electronics, Footwear).</param>
+            <param name="minPrice">Minimum price filter.</param>
+            <param name="maxPrice">Maximum price filter.</param>
+            <param name="search">Search by name or description.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <response code="200">Paginated product list.</response>
+        </member>
+        <member name="M:CleanCart.API.Controllers.ProductsController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns a single product by ID.
+            </summary>
+            <response code="200">Product found.</response>
+            <response code="404">Product not found.</response>
+        </member>
+        <member name="T:CleanCart.API.Controllers.TestController">
+            <summary>
+            Development-only test utilities. Disabled in Production.
+            </summary>
+        </member>
+        <member name="M:CleanCart.API.Controllers.TestController.Seed(System.Threading.CancellationToken)">
+            <summary>
+            Seeds the database with sample products, a test customer, and an admin user.
+            Only available in Development environment.
+            </summary>
+            <response code="200">Seed completed.</response>
+            <response code="403">Not available in Production.</response>
+        </member>
+        <member name="T:CleanCart.API.Middleware.ExceptionHandlingMiddleware">
+            <summary>
+            Global exception handler. Converts all exceptions to structured JSON error responses
+            with full details and logs them to the console for easy debugging during development.
+            </summary>
+        </member>
+        <member name="T:CleanCart.API.Middleware.ErrorResponse">
+            <summary>Structured error response returned to the client.</summary>
+        </member>
+        <member name="T:CleanCart.API.Middleware.ErrorDetail">
+            <summary>Individual validation or field-level error.</summary>
+        </member>
+        <member name="M:CleanCart.API.Middleware.ErrorDetail.#ctor(System.String,System.String)">
+            <summary>Individual validation or field-level error.</summary>
+        </member>
+        <member name="T:CleanCart.API.Middleware.TokenRevocationMiddleware">
+            <summary>
+            Checks every authenticated request against the revoked-token store.
+            If the token's JTI has been revoked (logout) the request is rejected with 401.
+            Runs after UseAuthentication so the token is already validated and claims are populated.
+            </summary>
+        </member>
+        <member name="T:CleanCart.API.Swagger.AuthorizeCheckOperationFilter">
+            <summary>
+            Adds a padlock icon to Swagger operations that require authorization,
+            and attaches the JWT security requirement to those operations.
+            </summary>
+        </member>
+    </members>
+</doc>

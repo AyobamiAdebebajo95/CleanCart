@@ -1,0 +1,12 @@
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\bin\Debug\net9.0\CleanCart.Domain.deps.json
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\bin\Debug\net9.0\CleanCart.Domain.dll
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\bin\Debug\net9.0\CleanCart.Domain.pdb
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\CleanCart.Domain.csproj.AssemblyReference.cache
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\CleanCart.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\CleanCart.Domain.AssemblyInfoInputs.cache
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\CleanCart.Domain.AssemblyInfo.cs
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\CleanCart.Domain.csproj.CoreCompileInputs.cache
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\CleanCart.Domain.dll
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\refint\CleanCart.Domain.dll
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\CleanCart.Domain.pdb
+C:\BackEndDev\CleanCart\CleanCart\src\CleanCart.Domain\obj\Debug\net9.0\ref\CleanCart.Domain.dll

@@ -1,0 +1,6 @@
+@CleanCart.API_HostAddress = http://localhost:5153
+
+GET {{CleanCart.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
